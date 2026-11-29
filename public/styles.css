@@ -1,0 +1,138 @@
+/* VOICE everyday guide: calm, exact, trustworthy, for creators deciding on a move
+   IDEA a creator's move kit: the two-licence card from the reel plus a cost sheet she can tune
+   PICTURE the start-cost estimator (where you are, what you need, housing) with its total and rows
+   COLOUR sand ground, deep teal band and accent, green only for promises kept, red only for the fine
+   TYPE Inter Tight 800 for titles + Inter for text, same family as the reels
+   LAYOUT laptop: teal title band, estimator card straddling it (controls | result); phone: title, estimator, sections in one column */
+:root{color-scheme:light dark;--bg:light-dark(#f4ede4,#0f1614);--surf:light-dark(#ffffff,#17211f);--ink:light-dark(#14171b,#e9f1ee);--mute:light-dark(#5b6168,#a6b4af);--line:light-dark(#e2d8ca,#2b3734);--teal:light-dark(#0d5c56,#46bcab);--onteal:light-dark(#ffffff,#0f1614);--band:light-dark(#0d5c56,#0b3b37);--soft:light-dark(#e6f1ed,#1a2b27);--green:light-dark(#1c8054,#52c78f);--red:light-dark(#c43428,#ff806f);--sun:light-dark(#c8471f,#ff9a6b);--suntx:light-dark(#b23d19,#ff9a6b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800;text-wrap:balance;max-width:14em}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:800;text-wrap:balance}
+h3{font-size:19px;font-weight:700;line-height:1.2}
+p{margin:0}
+a{color:var(--teal)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.hero{background:var(--band);color:#fff;padding-bottom:clamp(136px,15vw,184px);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px/1 "Inter Tight",Inter,sans-serif;color:#fff}
+.brand svg{width:38px;height:38px;flex:none}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px}
+.lang button{font:600 14px Inter,sans-serif;color:#fff;background:none;border:0;border-radius:999px;min-height:40px;min-width:48px;padding:0 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0d5c56}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lead{font-size:18px;color:#d5ebe5;margin-top:14px;max-width:38em}
+/* photos: each one sits with the section it illustrates (free licenses: Pexels, Unsplash) */
+.hgrid{display:grid;gap:clamp(26px,4vw,48px);align-items:center}
+.hmedia{position:relative;isolation:isolate;justify-self:center;width:min(100%,420px)}
+.hmedia::before{content:"";position:absolute;inset:-12% -16%;z-index:-1;background:radial-gradient(closest-side,rgba(255,138,76,.42),rgba(255,138,76,0));pointer-events:none}
+.hpic{margin:0;aspect-ratio:4/3;border:5px solid #fff;border-radius:24px;overflow:hidden;background:#0b3b37;box-shadow:0 30px 50px -26px rgba(0,0,0,.6);animation:rise .8s cubic-bezier(.2,.8,.2,1) both,bob 6s ease-in-out .8s infinite alternate}
+.hpic img,.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes bob{to{transform:translateY(-8px)}}
+/* stickers on the hero photo, like an Instagram story */
+.stk{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:#fff;color:#14171b;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.03em;box-shadow:0 14px 28px -12px rgba(0,0,0,.45);animation:bob 5s ease-in-out infinite alternate}
+.stk svg{flex:none;color:#c8471f}
+.s1{top:14px;left:14px;rotate:-5deg}
+.s2{right:14px;bottom:16px;rotate:4deg;animation-delay:1.4s}
+.rec{width:9px;height:9px;border-radius:50%;background:#e0302a;animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{opacity:.25}}
+@media(min-width:900px){.s1{top:9%;left:-34px}.s2{right:-26px;bottom:11%}}
+/* small sunset label above each section title */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 -12px;font:700 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--suntx)}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+.badge{align-self:flex-start;padding:5px 11px;border-radius:999px;background:#c8471f;color:#fff;font:700 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.02em}
+/* warm and cool light behind two sections, a dune edge on the last one */
+.glow-sun{background:radial-gradient(70% 60% at 92% 12%,color-mix(in srgb,var(--sun) 11%,transparent),transparent 70%)}
+.glow-teal{background:radial-gradient(70% 60% at 4% 72%,color-mix(in srgb,var(--teal) 10%,transparent),transparent 70%)}
+.dune{position:absolute;top:-1px;left:0;width:100%;height:clamp(26px,5vw,64px);fill:var(--bg);pointer-events:none}
+/* cards float up into place as you scroll; they lift under the pointer */
+.rv-on .rv{opacity:0;translate:0 26px;transition:opacity .6s ease var(--d,0s),translate .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.rv-on .rv.in{opacity:1;translate:0 0}
+@media(hover:hover) and (pointer:fine){main .card:not(.calc):hover{transform:translateY(-5px);box-shadow:0 2px 4px rgba(20,23,27,.04),0 26px 44px -22px rgba(15,35,30,.42)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.split{display:grid;gap:clamp(22px,3vw,28px);align-items:center}
+.pic{margin:0;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--soft);box-shadow:0 22px 40px -28px rgba(15,35,30,.5)}
+.g.g1{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.hpic{aspect-ratio:4/5;rotate:2deg}.split{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px}.split.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.split.flip .pic{order:2}.pic.sq{aspect-ratio:1}}
+.est{margin-top:calc(-1 * clamp(100px,12vw,140px))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 2px rgba(20,23,27,.04),0 14px 30px -20px rgba(15,35,30,.3);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.calc{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;box-shadow:0 22px 44px -28px rgba(15,35,30,.45)}
+.ctl{padding:clamp(20px,3vw,32px)}
+.ctl h2{font-size:24px}
+fieldset{border:0;margin:20px 0 0;padding:0}
+legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;font-weight:500;background:var(--surf);color:var(--ink)}
+.seg input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
+.seg input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.hide{display:none}
+.res{background:var(--soft);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:10px}
+.lbl{font-size:15px;color:var(--mute);font-weight:500}
+.total{font:800 clamp(38px,6vw,56px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.aed{font-size:15px;color:var(--mute);white-space:nowrap}
+.rows{display:grid;gap:14px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline;font-size:15px}
+.row b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:10px;border-radius:6px;background:color-mix(in srgb,var(--teal) 16%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--teal);transition:width .35s ease}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.sec{display:grid;gap:22px}
+.intro{color:var(--mute);max-width:46em;font-size:17px}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.pad{padding:22px}
+.lic{display:flex;gap:16px;align-items:flex-start}
+.num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--teal);color:var(--onteal);display:grid;place-items:center;font:800 22px "Inter Tight",Inter,sans-serif}
+.lic p,.chk p,.prog p{color:var(--mute);margin-top:6px}
+.fine{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--red) 9%,var(--surf));border:1px solid color-mix(in srgb,var(--red) 40%,transparent);border-radius:14px;padding:14px 16px;font-weight:600}
+.fine svg{flex:none;color:var(--red)}
+.pk{display:flex;flex-direction:column;gap:10px}
+.price{font:800 28px/1.1 "Inter Tight",Inter,sans-serif;color:var(--teal);white-space:nowrap}
+.pfrom{display:block;font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--mute);letter-spacing:0;margin-bottom:2px}
+.per{font:500 15px Inter,system-ui,sans-serif;color:var(--mute);letter-spacing:0}
+.inc{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.pk.feat{border:2px solid var(--teal)}
+.small{font-size:14px;color:var(--mute);max-width:52em}
+.chk{display:flex;gap:14px}
+.chk svg,.idea svg{flex:none;margin-top:2px;color:var(--teal)}
+.idea svg{color:var(--sun)}
+.idea{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.how{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
+.steps li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps li span{padding-top:9px}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:48px;bottom:-12px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--teal) 28%,transparent)}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;border:2px solid var(--teal);color:var(--teal);display:grid;place-items:center;font:800 18px "Inter Tight",Inter,sans-serif}
+.trust{background:var(--soft);border-radius:22px;padding:22px}
+.trust ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.trust li{display:flex;gap:10px}
+.trust svg{flex:none;color:var(--green);margin-top:3px}
+.cta{position:relative;isolation:isolate;overflow:hidden;background:#0b3b37;color:#fff;padding-top:clamp(64px,9vw,112px)}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(11,59,55,.8),rgba(11,59,55,.8)),url(img/marina-wide.webp) 60% 45%/cover no-repeat}
+@media(min-width:760px){.cta::before{background:linear-gradient(90deg,rgba(11,59,55,.95),rgba(11,59,55,.82) 45%,rgba(11,59,55,.28)),url(img/marina-wide.webp) 60% 45%/cover no-repeat}}
+.cta .box{display:grid;gap:22px;justify-items:start}
+.cta .box>div{max-width:36em}
+.cta p{color:#d5ebe5;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#c8471f;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -14px rgba(255,120,60,.9);animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(200,71,31,.2),0 12px 26px -14px rgba(255,120,60,.9)}}
+.btn:hover{background:#b23d19}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.handle{font-size:14px;color:#d5ebe5;margin-top:8px}
+footer{color:var(--mute);font-size:14px}
+footer ul{padding-left:18px;margin:8px 0 0}
+footer a{color:var(--mute)}
+@media(min-width:760px){.calc{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+@media(min-width:860px){.how{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.hpic,.stk,.rec,.btn{animation:none}.card{transition:none}}
+/* were inline style attributes; moved here so the security policy can forbid inline styles */
+.band.pt0{padding-top:0}
+.pos-hero{--pos:50% 18%}
+.pos-night{--pos:50% 30%}
+.src-h{margin-top:12px;font-weight:600}
