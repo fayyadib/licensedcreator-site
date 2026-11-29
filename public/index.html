@@ -30,7 +30,7 @@
    COLOUR sand ground, deep teal band and accent, green only for promises kept, red only for the fine
    TYPE Inter Tight 800 for titles + Inter for text, same family as the reels
    LAYOUT laptop: teal title band, estimator card straddling it (controls | result); phone: title, estimator, sections in one column */
-:root{color-scheme:light dark;--bg:light-dark(#f4ede4,#0f1614);--surf:light-dark(#ffffff,#17211f);--ink:light-dark(#14171b,#e9f1ee);--mute:light-dark(#5b6168,#a6b4af);--line:light-dark(#e2d8ca,#2b3734);--teal:light-dark(#0d5c56,#46bcab);--onteal:light-dark(#ffffff,#0f1614);--band:light-dark(#0d5c56,#0b3b37);--soft:light-dark(#e6f1ed,#1a2b27);--green:light-dark(#1c8054,#52c78f);--red:light-dark(#c43428,#ff806f)}
+:root{color-scheme:light dark;--bg:light-dark(#f4ede4,#0f1614);--surf:light-dark(#ffffff,#17211f);--ink:light-dark(#14171b,#e9f1ee);--mute:light-dark(#5b6168,#a6b4af);--line:light-dark(#e2d8ca,#2b3734);--teal:light-dark(#0d5c56,#46bcab);--onteal:light-dark(#ffffff,#0f1614);--band:light-dark(#0d5c56,#0b3b37);--soft:light-dark(#e6f1ed,#1a2b27);--green:light-dark(#1c8054,#52c78f);--red:light-dark(#c43428,#ff806f);--sun:light-dark(#c8471f,#ff9a6b)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -44,7 +44,7 @@ p{margin:0}
 a{color:var(--teal)}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
-.hero{background:var(--band);color:#fff;padding-bottom:clamp(124px,14vw,170px)}
+.hero{background:var(--band);color:#fff;padding-bottom:clamp(136px,15vw,184px)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
 .brand{display:flex;align-items:center;gap:10px;font:700 17px/1 "Inter Tight",Inter,sans-serif;color:#fff}
 .brand svg{width:38px;height:38px;flex:none}
@@ -53,6 +53,22 @@ a{color:var(--teal)}
 .lang button[aria-pressed=true]{background:#fff;color:#0d5c56}
 .lang button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .lead{font-size:18px;color:#d5ebe5;margin-top:14px;max-width:38em}
+/* life in the UAE: three photos fanned like posts, a warm sunset glow behind them */
+.hgrid{display:grid;gap:clamp(28px,4vw,44px);align-items:center}
+.fan{position:relative;width:min(100%,540px);aspect-ratio:3/2;margin-inline:auto;isolation:isolate}
+.fan::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(255,138,76,.45),rgba(255,138,76,0));pointer-events:none}
+.post{position:absolute;top:50%;left:calc(var(--cx) - var(--w) / 2);width:var(--w);aspect-ratio:4/5;margin:0;border:5px solid #fff;border-radius:18px;overflow:hidden;background:#0b3b37;box-shadow:0 26px 40px -20px rgba(0,0,0,.6);transform:translateY(-50%) rotate(var(--r));animation:rise .7s cubic-bezier(.2,.8,.2,1) both,float 7s ease-in-out 1s infinite}
+.post img{display:block;width:100%;height:100%;object-fit:cover}
+.post figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);display:flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:12px;background:rgba(255,255,255,.94);color:#14171b;font:600 12px/1.25 Inter,system-ui,sans-serif}
+.post figcaption::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#e2582a}
+.p1{--w:35%;--cx:18%;--r:-7deg;animation-delay:.1s,1.4s}
+.p2{--w:35%;--cx:82%;--r:7deg;animation-delay:.2s,2.2s}
+.p2 figcaption{left:auto;right:8px}
+.p3{--w:45%;--cx:50%;--r:-1.5deg;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(-36%) rotate(0deg)}}
+@keyframes float{50%{transform:translateY(calc(-50% - 6px)) rotate(var(--r))}}
+@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.p1 figcaption,.p2 figcaption{display:none}.post figcaption{font-size:11px;gap:5px;padding:4px 8px 4px 7px}}
 .est{margin-top:calc(-1 * clamp(100px,12vw,140px))}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:22px}
 .calc{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;box-shadow:0 22px 44px -28px rgba(15,35,30,.45)}
@@ -93,6 +109,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .small{font-size:14px;color:var(--mute);max-width:52em}
 .chk{display:flex;gap:14px}
 .chk svg,.idea svg{flex:none;margin-top:2px;color:var(--teal)}
+.idea svg{color:var(--sun)}
 .idea{display:flex;gap:12px;align-items:flex-start;font-weight:500}
 .how{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
@@ -105,7 +122,8 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .cta{background:var(--band);color:#fff}
 .cta .box{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .cta p{color:#d5ebe5;margin-top:8px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#fff;color:#0d5c56;font-weight:700;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#c8471f;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -14px rgba(255,120,60,.9)}
+.btn:hover{background:#b23d19}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .handle{font-size:14px;color:#d5ebe5;margin-top:8px}
 footer{color:var(--mute);font-size:14px}
@@ -113,7 +131,7 @@ footer ul{padding-left:18px;margin:8px 0 0}
 footer a{color:var(--mute)}
 @media(min-width:760px){.calc{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 @media(min-width:860px){.how{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.post{animation:none}}
 </style>
 </head>
 <body>
@@ -123,8 +141,17 @@ footer a{color:var(--mute)}
       <span class="brand"><svg viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" rx="46" fill="#fff"/><rect x="50" y="34" width="76" height="106" rx="10" fill="#0d5c56"/><path d="M64 68H112M64 90H112M64 112H92" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="134" cy="134" r="32" fill="#1c8054" stroke="#fff" stroke-width="6"/><path d="M121 135l9 9 17-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Licensed Creator</span>
       <div class="lang" role="group" aria-label="Language"><button type="button" id="b-en" aria-pressed="true">EN</button><button type="button" id="b-es" aria-pressed="false">ES</button></div>
     </div>
-    <h1 data-i="title">Work as a creator in the UAE</h1>
-    <p class="lead" data-i="lead">The licenses, the real costs and the steps for 2026. Free and independent.</p>
+    <div class="hgrid">
+      <div>
+        <h1 data-i="title">Work as a creator in the UAE</h1>
+        <p class="lead" data-i="lead">The licenses, the real costs and the steps for 2026. Free and independent.</p>
+      </div>
+      <div class="fan">
+        <figure class="post p1"><img src="img/marina.webp" width="640" height="800" alt="Dubai Marina at sunset with lit palm trees" data-ia="a_marina" decoding="async"><figcaption data-i="c_marina">Marina evenings</figcaption></figure>
+        <figure class="post p2"><img src="img/night.webp" width="640" height="800" alt="A smiling woman in the city at night" data-ia="a_night" decoding="async"><figcaption data-i="c_night">Night shoots</figcaption></figure>
+        <figure class="post p3"><img src="img/dunes.webp" width="640" height="800" alt="A woman with her arms raised on a sand dune" data-ia="a_dunes" fetchpriority="high"><figcaption data-i="c_dunes">Dune adventures</figcaption></figure>
+      </div>
+    </div>
   </div>
 </header>
 <main>
@@ -260,6 +287,8 @@ en:{
   cta_h:"See if you qualify", cta_p:"Three quick questions by message. No cost, no commitment.", cta_b:"Message @licensed.creator",
   upd:"Last checked November 2026. Prices and rules change, so we confirm everything before you pay.",
   src_h:"Sources include",
+  c_dunes:"Dune adventures", c_marina:"Marina evenings", c_night:"Night shoots",
+  a_dunes:"A woman with her arms raised on a sand dune", a_marina:"Dubai Marina at sunset with lit palm trees", a_night:"A smiling woman in the city at night",
   pk:[
     {t:"Company only", w:"You stay in your country and want a UAE company for your brand deals.", i:"Up to 10 activities · flexible desk · no visa"},
     {t:"Move to the UAE", w:"You want to live and create in the UAE.", i:"Company + 1 residence visa"},
@@ -306,6 +335,8 @@ es:{
   cta_h:"Mira si calificas", cta_p:"Tres preguntas rápidas por mensaje. Sin costo y sin compromiso.", cta_b:"Escribir a @licensed.creator",
   upd:"Revisado en noviembre de 2026. Los precios y las reglas cambian, así que confirmamos todo antes de que pagues.",
   src_h:"Algunas fuentes",
+  c_dunes:"Dunas y aventura", c_marina:"Tardes en la marina", c_night:"Sesiones de noche",
+  a_dunes:"Una mujer con los brazos en alto sobre una duna", a_marina:"La Marina de Dubái al atardecer con palmeras iluminadas", a_night:"Una mujer sonriente en la ciudad de noche",
   pk:[
     {t:"Solo la empresa", w:"Sigues en tu país y quieres una empresa en los EAU para tus colaboraciones.", i:"Hasta 10 actividades · escritorio flexible · sin visa"},
     {t:"Mudarte a los EAU", w:"Quieres vivir y crear en los EAU.", i:"Empresa + 1 visa de residencia"},
@@ -382,6 +413,10 @@ function apply(l) {
   for (const e of document.querySelectorAll('[data-i]')) {
     const v = t[e.dataset.i];
     if (typeof v === 'string') e.textContent = v;
+  }
+  for (const e of document.querySelectorAll('[data-ia]')) {
+    const v = t[e.dataset.ia];
+    if (typeof v === 'string') e.alt = v;
   }
   $('#b-en').setAttribute('aria-pressed', String(l === 'en'));
   $('#b-es').setAttribute('aria-pressed', String(l === 'es'));
