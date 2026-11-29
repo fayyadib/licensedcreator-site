@@ -38,7 +38,7 @@ em{font-style:italic}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,20px)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
 .band{padding-block:clamp(64px,9vw,120px)}
 .band.pt0{padding-top:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -171,6 +171,7 @@ legend,.lbl{padding:0;margin-bottom:12px;font:600 11.5px/1.2 var(--sans);letter-
 
 /* footer */
 footer{border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);font-size:14px;color:var(--mute)}
+footer.band{padding-bottom:calc(clamp(64px,9vw,120px) + env(safe-area-inset-bottom,0px))}
 footer .wrap{display:grid;gap:8px}
 footer ul{display:grid;gap:4px;padding-left:18px}
 .src-h{margin-top:12px;font-weight:600;color:var(--ink)}

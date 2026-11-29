@@ -126,6 +126,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .handle{font-size:14px;color:#d5ebe5;margin-top:8px}
 footer{color:var(--mute);font-size:14px}
+footer.band{padding-bottom:calc(clamp(28px,4vw,56px) + env(safe-area-inset-bottom,0px))}
 footer ul{padding-left:18px;margin:8px 0 0}
 footer a{color:var(--mute)}
 @media(min-width:760px){.calc{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
