@@ -53,22 +53,17 @@ a{color:var(--teal)}
 .lang button[aria-pressed=true]{background:#fff;color:#0d5c56}
 .lang button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .lead{font-size:18px;color:#d5ebe5;margin-top:14px;max-width:38em}
-/* life in the UAE: three photos fanned like posts, a warm sunset glow behind them */
-.hgrid{display:grid;gap:clamp(28px,4vw,44px);align-items:center}
-.fan{position:relative;width:min(100%,540px);aspect-ratio:3/2;margin-inline:auto;isolation:isolate}
-.fan::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(255,138,76,.45),rgba(255,138,76,0));pointer-events:none}
-.post{position:absolute;top:50%;left:calc(var(--cx) - var(--w) / 2);width:var(--w);aspect-ratio:4/5;margin:0;border:5px solid #fff;border-radius:18px;overflow:hidden;background:#0b3b37;box-shadow:0 26px 40px -20px rgba(0,0,0,.6);transform:translateY(-50%) rotate(var(--r));animation:rise .7s cubic-bezier(.2,.8,.2,1) both,float 7s ease-in-out 1s infinite}
-.post img{display:block;width:100%;height:100%;object-fit:cover}
-.post figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);display:flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:12px;background:rgba(255,255,255,.94);color:#14171b;font:600 12px/1.25 Inter,system-ui,sans-serif}
-.post figcaption::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#e2582a}
-.p1{--w:35%;--cx:18%;--r:-7deg;animation-delay:.1s,1.4s}
-.p2{--w:35%;--cx:82%;--r:7deg;animation-delay:.2s,2.2s}
-.p2 figcaption{left:auto;right:8px}
-.p3{--w:45%;--cx:50%;--r:-1.5deg;z-index:1}
-@keyframes rise{from{opacity:0;transform:translateY(-36%) rotate(0deg)}}
-@keyframes float{50%{transform:translateY(calc(-50% - 6px)) rotate(var(--r))}}
-@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:560px){.p1 figcaption,.p2 figcaption{display:none}.post figcaption{font-size:11px;gap:5px;padding:4px 8px 4px 7px}}
+/* photos: each one sits with the section it illustrates (free licenses: Pexels, Unsplash) */
+.hgrid{display:grid;gap:clamp(26px,4vw,48px);align-items:center}
+.hmedia{position:relative;isolation:isolate;justify-self:center;width:min(100%,420px)}
+.hmedia::before{content:"";position:absolute;inset:-12% -16%;z-index:-1;background:radial-gradient(closest-side,rgba(255,138,76,.42),rgba(255,138,76,0));pointer-events:none}
+.hpic{margin:0;aspect-ratio:4/3;border:5px solid #fff;border-radius:24px;overflow:hidden;background:#0b3b37;box-shadow:0 30px 50px -26px rgba(0,0,0,.6);animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hpic img,.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.split{display:grid;gap:clamp(22px,3vw,28px);align-items:center}
+.pic{margin:0;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--soft);box-shadow:0 22px 40px -28px rgba(15,35,30,.5)}
+.g.g1{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.hpic{aspect-ratio:4/5;rotate:2deg}.split{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px}.split.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.split.flip .pic{order:2}.pic.sq{aspect-ratio:1}}
 .est{margin-top:calc(-1 * clamp(100px,12vw,140px))}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:22px}
 .calc{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;box-shadow:0 22px 44px -28px rgba(15,35,30,.45)}
@@ -104,6 +99,8 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .fine svg{flex:none;color:var(--red)}
 .pk{display:flex;flex-direction:column;gap:10px}
 .price{font:800 28px/1.1 "Inter Tight",Inter,sans-serif;color:var(--teal);white-space:nowrap}
+.pfrom{display:block;font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--mute);letter-spacing:0;margin-bottom:2px}
+.per{font:500 15px Inter,system-ui,sans-serif;color:var(--mute);letter-spacing:0}
 .inc{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
 .pk.feat{border:2px solid var(--teal)}
 .small{font-size:14px;color:var(--mute);max-width:52em}
@@ -119,8 +116,11 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .trust ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
 .trust li{display:flex;gap:10px}
 .trust svg{flex:none;color:var(--green);margin-top:3px}
-.cta{background:var(--band);color:#fff}
-.cta .box{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta{position:relative;isolation:isolate;overflow:hidden;background:#0b3b37;color:#fff}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(11,59,55,.8),rgba(11,59,55,.8)),url(img/marina-wide.webp) 60% 45%/cover no-repeat}
+@media(min-width:760px){.cta::before{background:linear-gradient(90deg,rgba(11,59,55,.95),rgba(11,59,55,.82) 45%,rgba(11,59,55,.28)),url(img/marina-wide.webp) 60% 45%/cover no-repeat}}
+.cta .box{display:grid;gap:22px;justify-items:start}
+.cta .box>div{max-width:36em}
 .cta p{color:#d5ebe5;margin-top:8px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#c8471f;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 26px -14px rgba(255,120,60,.9)}
 .btn:hover{background:#b23d19}
@@ -131,7 +131,7 @@ footer ul{padding-left:18px;margin:8px 0 0}
 footer a{color:var(--mute)}
 @media(min-width:760px){.calc{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 @media(min-width:860px){.how{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}.post{animation:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.hpic{animation:none}}
 </style>
 </head>
 <body>
@@ -146,11 +146,7 @@ footer a{color:var(--mute)}
         <h1 data-i="title">Work as a creator in the UAE</h1>
         <p class="lead" data-i="lead">The licenses, the real costs and the steps for 2026. Free and independent.</p>
       </div>
-      <div class="fan">
-        <figure class="post p1"><img src="img/marina.webp" width="640" height="800" alt="Dubai Marina at sunset with lit palm trees" data-ia="a_marina" decoding="async"><figcaption data-i="c_marina">Marina evenings</figcaption></figure>
-        <figure class="post p2"><img src="img/night.webp" width="640" height="800" alt="A smiling woman in the city at night" data-ia="a_night" decoding="async"><figcaption data-i="c_night">Night shoots</figcaption></figure>
-        <figure class="post p3"><img src="img/dunes.webp" width="640" height="800" alt="A woman with her arms raised on a sand dune" data-ia="a_dunes" fetchpriority="high"><figcaption data-i="c_dunes">Dune adventures</figcaption></figure>
-      </div>
+      <div class="hmedia"><figure class="hpic"><img src="img/hero.webp" width="800" height="1000" alt="A smiling woman setting up her phone on a tripod to film outdoors" data-ia="a_hero" style="--pos:50% 18%" fetchpriority="high"></figure></div>
     </div>
   </div>
 </header>
@@ -187,7 +183,9 @@ footer a{color:var(--mute)}
     </div>
   </section>
 
-  <section class="band"><div class="wrap sec">
+  <section class="band"><div class="wrap split">
+    <figure class="pic"><img src="img/licenses.webp" width="960" height="720" alt="A woman setting up her phone and ring light to film" data-ia="a_lic" loading="lazy" decoding="async"></figure>
+    <div class="sec">
     <h2 data-i="lic_h">You need two licenses</h2>
     <p class="intro" data-i="lic_p"></p>
     <div class="g">
@@ -195,6 +193,7 @@ footer a{color:var(--mute)}
       <div class="card pad lic"><span class="num">2</span><div><h3 data-i="l2_t"></h3><p data-i="l2_d"></p></div></div>
     </div>
     <div class="fine"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i="fine"></span></div>
+    </div>
   </div></section>
 
   <section class="band" style="padding-top:0"><div class="wrap sec">
@@ -208,15 +207,21 @@ footer a{color:var(--mute)}
     <div class="g" id="chks"></div>
   </div></section>
 
-  <section class="band" style="padding-top:0"><div class="wrap sec">
-    <h2 data-i="idea_h">What creators build there</h2>
-    <p class="intro" data-i="idea_p"></p>
-    <div class="g" id="ideas"></div>
+  <section class="band" style="padding-top:0"><div class="wrap split flip">
+    <figure class="pic sq"><img src="img/night.webp" width="640" height="800" alt="A smiling woman in the city at night" data-ia="a_night" style="--pos:50% 30%" loading="lazy" decoding="async"></figure>
+    <div class="sec">
+      <h2 data-i="idea_h">What creators build there</h2>
+      <p class="intro" data-i="idea_p"></p>
+      <div class="g" id="ideas"></div>
+    </div>
   </div></section>
 
-  <section class="band" style="padding-top:0"><div class="wrap sec">
-    <h2 data-i="prog_h">Programs that help you grow</h2>
-    <div class="g" id="progs"></div>
+  <section class="band" style="padding-top:0"><div class="wrap split">
+    <figure class="pic sq"><img src="img/dunes.webp" width="640" height="800" alt="A woman with her arms raised on a sand dune" data-ia="a_dunes" loading="lazy" decoding="async"></figure>
+    <div class="sec">
+      <h2 data-i="prog_h">Programs that help you grow</h2>
+      <div class="g g1" id="progs"></div>
+    </div>
   </div></section>
 
   <section class="band" style="padding-top:0"><div class="wrap sec">
@@ -277,7 +282,7 @@ en:{
   l2_t:"Advertiser permit", l2_d:"Since February 1, 2026, every promotional post made in the UAE needs it, paid or unpaid. It is free for 3 years for residents. Visiting creators get a visiting permit through an accredited agency.",
   fine:"Posting ads without a permit: fines start at AED 5,000 per violation.",
   pk_h:"Pick the package that fits you",
-  pk_note:"A government-owned media free zone. Prices from its official site in November 2026; the lower figure is a current offer. You don't have to live in the free zone's emirate: license holders can use its business centres in Dubai.",
+  pk_note:"Approximate yearly prices from an official government free zone, checked in November 2026. We send you the exact prices and the free zone's name by message, before you decide anything.",
   per:" / year",
   chk_h:"Check before you pay",
   idea_h:"What creators build there",
@@ -287,12 +292,13 @@ en:{
   cta_h:"See if you qualify", cta_p:"Three quick questions by message. No cost, no commitment.", cta_b:"Message @licensed.creator",
   upd:"Last checked November 2026. Prices and rules change, so we confirm everything before you pay.",
   src_h:"Sources include",
-  c_dunes:"Dune adventures", c_marina:"Marina evenings", c_night:"Night shoots",
-  a_dunes:"A woman with her arms raised on a sand dune", a_marina:"Dubai Marina at sunset with lit palm trees", a_night:"A smiling woman in the city at night",
+  from:"From about",
+  a_hero:"A smiling woman setting up her phone on a tripod to film outdoors", a_lic:"A woman setting up her phone and ring light to film",
+  a_dunes:"A woman with her arms raised on a sand dune", a_night:"A smiling woman in the city at night",
   pk:[
-    {t:"Company only", w:"You stay in your country and want a UAE company for your brand deals.", i:"Up to 10 activities · flexible desk · no visa"},
+    {t:"Company only", w:"You stay in your country and want a UAE company for your brand deals.", i:"Several business activities · flexible desk · no visa"},
     {t:"Move to the UAE", w:"You want to live and create in the UAE.", i:"Company + 1 residence visa"},
-    {t:"Build a team", w:"You want an agency, or an assistant with you.", i:"Company + 2 visas, room for up to 15"}],
+    {t:"Build a team", w:"You want an agency, or an assistant with you.", i:"Company + 2 visas, with room to add more"}],
   chk:[
     {t:"Your nationality", d:"Some nationalities reportedly can't get new UAE visas right now, including Lebanon, Yemen, Sudan, Somalia, Libya and Afghanistan. Tell us yours first and we check before you spend anything."},
     {t:"Paying in instalments", d:"Tabby needs UAE residency, an Emirates ID and a +971 number, so it only works if you already live in the UAE."},
@@ -325,7 +331,7 @@ es:{
   l2_t:"Permiso de anunciante", l2_d:"Desde el 1 de febrero de 2026, toda publicación promocional hecha en los EAU lo necesita, pagada o no. Es gratis por 3 años para residentes. Quien está de visita obtiene un permiso de visitante a través de una agencia acreditada.",
   fine:"Publicar anuncios sin permiso: multas desde 5,000 AED por infracción.",
   pk_h:"Elige el paquete que te conviene",
-  pk_note:"Una zona franca de medios del gobierno. Precios de su sitio oficial en noviembre de 2026; la cifra menor es una oferta actual. No tienes que vivir en el emirato de la zona franca: quienes tienen licencia pueden usar sus centros de negocios en Dubái.",
+  pk_note:"Precios anuales aproximados de una zona franca oficial del gobierno, revisados en noviembre de 2026. Te enviamos los precios exactos y el nombre de la zona franca por mensaje, antes de que decidas nada.",
   per:" / año",
   chk_h:"Revisa antes de pagar",
   idea_h:"Lo que las creadoras construyen allí",
@@ -335,12 +341,13 @@ es:{
   cta_h:"Mira si calificas", cta_p:"Tres preguntas rápidas por mensaje. Sin costo y sin compromiso.", cta_b:"Escribir a @licensed.creator",
   upd:"Revisado en noviembre de 2026. Los precios y las reglas cambian, así que confirmamos todo antes de que pagues.",
   src_h:"Algunas fuentes",
-  c_dunes:"Dunas y aventura", c_marina:"Tardes en la marina", c_night:"Sesiones de noche",
-  a_dunes:"Una mujer con los brazos en alto sobre una duna", a_marina:"La Marina de Dubái al atardecer con palmeras iluminadas", a_night:"Una mujer sonriente en la ciudad de noche",
+  from:"Desde unos",
+  a_hero:"Una mujer sonriente prepara su teléfono en un trípode para grabar al aire libre", a_lic:"Una mujer prepara su teléfono y su aro de luz para grabar",
+  a_dunes:"Una mujer con los brazos en alto sobre una duna", a_night:"Una mujer sonriente en la ciudad de noche",
   pk:[
-    {t:"Solo la empresa", w:"Sigues en tu país y quieres una empresa en los EAU para tus colaboraciones.", i:"Hasta 10 actividades · escritorio flexible · sin visa"},
+    {t:"Solo la empresa", w:"Sigues en tu país y quieres una empresa en los EAU para tus colaboraciones.", i:"Varias actividades · escritorio flexible · sin visa"},
     {t:"Mudarte a los EAU", w:"Quieres vivir y crear en los EAU.", i:"Empresa + 1 visa de residencia"},
-    {t:"Armar un equipo", w:"Quieres una agencia, o una asistente contigo.", i:"Empresa + 2 visas, ampliable hasta 15"}],
+    {t:"Armar un equipo", w:"Quieres una agencia, o una asistente contigo.", i:"Empresa + 2 visas, con espacio para crecer"}],
   chk:[
     {t:"Tu nacionalidad", d:"Según informes, algunas nacionalidades no pueden obtener nuevas visas de los EAU por ahora, entre ellas Líbano, Yemen, Sudán, Somalia, Libia y Afganistán. Dinos la tuya primero y lo verificamos antes de que gastes nada."},
     {t:"Pagar a plazos", d:"Tabby exige residencia en los EAU, Emirates ID y un número +971, así que solo sirve si ya vives en los EAU."},
@@ -424,7 +431,11 @@ function apply(l) {
   fill('#pks', t.pk, (k, n) => {
     const c = el('div', 'card pad pk' + (n === 1 ? ' feat' : ''));
     const pr = PLAN[keys[n]];
-    c.append(el('h3', '', k.t), el('div', 'price', '≈ ' + usd(pr[0] / R, pr[1] / R) + t.per), el('p', '', k.w), el('p', 'inc', k.i));
+    // rounded on purpose: exact prices would let anyone search out the free zone; we send them by message
+    const from = Math.round(pr[0] / R / 500) * 500;
+    const p = el('div', 'price');
+    p.append(el('span', 'pfrom', t.from), usd(from, from), el('span', 'per', t.per));
+    c.append(el('h3', '', k.t), p, el('p', '', k.w), el('p', 'inc', k.i));
     return c;
   });
   fill('#chks', t.chk, k => {
