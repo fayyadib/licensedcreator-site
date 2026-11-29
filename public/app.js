@@ -45,6 +45,7 @@ en:{
   how_h:"How it works with us", trust_h:"Our promise",
   cta_h:"See if you qualify", cta_p:"Three quick questions by message. No cost, no commitment.", cta_b:"Message @licensed.creator",
   upd:"Last checked November 2026. Prices and rules change, so we confirm everything before you pay.",
+  stats:"We count visits with Google Analytics to see which parts help. No ad tracking.",
   src_h:"Sources include",
   from:"From about",
   stk_loc:"UAE", best:"Best for moving",
@@ -96,6 +97,7 @@ es:{
   how_h:"Cómo funciona con nosotros", trust_h:"Nuestra promesa",
   cta_h:"Mira si calificas", cta_p:"Tres preguntas rápidas por mensaje. Sin costo y sin compromiso.", cta_b:"Escribir a @licensed.creator",
   upd:"Revisado en noviembre de 2026. Los precios y las reglas cambian, así que confirmamos todo antes de que pagues.",
+  stats:"Contamos las visitas con Google Analytics para ver qué partes ayudan. Sin seguimiento publicitario.",
   src_h:"Algunas fuentes",
   from:"Desde unos",
   stk_loc:"EAU", best:"Ideal para mudarte",
@@ -276,4 +278,34 @@ $('#b-en').addEventListener('click', () => { location.hash = 'en'; apply('en'); 
 $('#b-es').addEventListener('click', () => { location.hash = 'es'; apply('es'); });
 window.addEventListener('hashchange', () => { const h = fromHash(); if (h && h !== lang) apply(h); });
 apply(fromHash() || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'));
+
+// ---- Visitor statistics: Google Analytics 4, linked to the Firebase project "Licensed Creator" ----
+// Nothing loads while GA_ID is empty. Europe, the UK and Switzerland get no analytics cookies
+// (this page has no consent banner); everywhere else analytics cookies only, never ads.
+const GA_ID = '';
+if (/^G-[A-Z0-9]+$/.test(GA_ID)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  const noAds = {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'};
+  gtag('consent', 'default', {...noAds, analytics_storage: 'denied', region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE',
+    'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI',
+    'ES', 'SE', 'GB', 'CH']});
+  gtag('consent', 'default', {...noAds, analytics_storage: 'granted'});
+  gtag('js', new Date());
+  gtag('config', GA_ID, {allow_google_signals: false, allow_ad_personalization_signals: false});
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(tag);
+
+  // what matters: who taps "Message", what people pick in the estimator, which language they read
+  $('.cta .btn').addEventListener('click', () => gtag('event', 'generate_lead', {method: 'instagram_dm'}));
+  let picked = 0;
+  for (const input of document.querySelectorAll('.seg input')) input.addEventListener('change', () => {
+    clearTimeout(picked);
+    picked = setTimeout(() => gtag('event', 'estimate', {from: val('from'), need: val('need'), home: val('home')}), 1500);
+  });
+  $('#b-en').addEventListener('click', () => gtag('event', 'select_language', {language: 'en'}));
+  $('#b-es').addEventListener('click', () => gtag('event', 'select_language', {language: 'es'}));
+}
 }
