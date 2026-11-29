@@ -307,5 +307,9 @@ if (/^G-[A-Z0-9]+$/.test(GA_ID)) {
   });
   $('#b-en').addEventListener('click', () => gtag('event', 'select_language', {language: 'en'}));
   $('#b-es').addEventListener('click', () => gtag('event', 'select_language', {language: 'es'}));
+} else {
+  // no ID yet: don't claim in the footer that visits are counted
+  const note = document.querySelector('[data-i="stats"]');
+  if (note) note.hidden = true;
 }
 }
