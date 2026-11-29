@@ -175,6 +175,34 @@ footer .wrap{display:grid;gap:8px}
 footer ul{display:grid;gap:4px;padding-left:18px}
 .src-h{margin-top:12px;font-weight:600;color:var(--ink)}
 
+/* asymmetric card shapes: no two neighbours alike; each group traces a larger arch or capsule */
+.calc{border-radius:44px 16px 44px 16px}
+.fine{border-radius:18px 4px 18px 4px}
+.lic:nth-child(odd){border-radius:40px 10px 40px 10px}
+.lic:nth-child(even){border-radius:10px 40px 10px 40px}
+#pks>.card:first-child{border-radius:40px 10px 40px 10px}
+#pks>.card:last-child{border-radius:10px 40px 10px 40px}
+/* the featured package is a doorway: arched top, centred content */
+#pks>.pk.feat{border-radius:50% 50% 22px 22px/110px 110px 22px 22px;padding-top:58px;align-items:center;text-align:center}
+#pks>.pk.feat .inc{align-self:stretch}
+#ideas>.card:nth-child(odd){border-radius:28px 8px 28px 8px}
+#ideas>.card:nth-child(even){border-radius:8px 28px 8px 28px}
+/* stacked groups form a capsule: rounded top on the first card, rounded bottom on the last */
+#progs>.card,#chks>.card{border-radius:12px}
+#progs>.card:first-child,#chks>.card:first-child{border-radius:44px 44px 12px 12px}
+#progs>.card:last-child,#chks>.card:last-child{border-radius:12px 12px 44px 44px}
+.trust{border-radius:50% 50% 22px 22px/84px 84px 22px 22px;padding-top:56px}
+.trust h3{text-align:center}
+@media(min-width:900px){
+  /* side by side, the four checks make one large rounded block */
+  #chks{grid-template-columns:1fr 1fr}
+  #chks>.card:nth-child(1){border-radius:64px 12px 12px 12px}
+  #chks>.card:nth-child(2){border-radius:12px 64px 12px 12px}
+  #chks>.card:nth-child(3){border-radius:12px 12px 12px 64px}
+  #chks>.card:nth-child(4){border-radius:12px 12px 64px 12px}
+  #pks>.pk.feat{position:relative;top:-14px}
+}
+
 /* motion: cards and photos rise slowly into place as you scroll */
 .rv-on .rv{opacity:0;translate:0 18px;transition:opacity .9s ease var(--d,0s),translate 1s var(--ease) var(--d,0s),transform .5s var(--ease),box-shadow .5s ease,border-color .3s}
 .rv-on .rv.in{opacity:1;translate:0 0}
