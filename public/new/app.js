@@ -51,6 +51,10 @@ en:{
   e_hero:"Independent guide · 2026", title_a:"Work as a creator", title_b:"in the UAE", cap:"Your content, licensed.",
   f1n:"2", f1t:"licenses you need", f2n:"4", f2t:"simple steps with us", f3n:"$0", f3t:"our fee to you",
   stk_loc:"UAE", best:"Best for moving",
+  hero_b:"See if you qualify", hero_m:"Estimate your cost", a_marina:"Dubai Marina towers at sunset",
+  stk_lic:"Licensed", stk_night:"Your brand, your rules", stk_dunes:"Freedom to create",
+  niches:["Beauty","Travel","Food","Fashion","Fitness","Tech","Music","Comedy","Gaming","Lifestyle"],
+  niches_sr:"For creators in beauty, travel, food, fashion, fitness, tech, music, comedy, gaming and lifestyle.",
   e_lic:"The rules", e_pk:"The cost", e_chk:"No surprises", e_idea:"Your business", e_prog:"Grow", e_how:"With us",
   a_hero:"A smiling woman setting up her phone on a tripod to film outdoors", a_lic:"A woman setting up her phone and ring light to film",
   a_dunes:"A woman with her arms raised on a sand dune", a_night:"A smiling woman in the city at night",
@@ -105,6 +109,10 @@ es:{
   e_hero:"Guía independiente · 2026", title_a:"Crea contenido", title_b:"desde los EAU", cap:"Tu contenido, con licencia.",
   f1n:"2", f1t:"licencias que necesitas", f2n:"4", f2t:"pasos sencillos con nosotros", f3n:"$0", f3t:"lo que te cobramos",
   stk_loc:"EAU", best:"Ideal para mudarte",
+  hero_b:"Mira si calificas", hero_m:"Calcula tu costo", a_marina:"Torres de Dubai Marina al atardecer",
+  stk_lic:"Con licencia", stk_night:"Tu marca, tus reglas", stk_dunes:"Libertad para crear",
+  niches:["Belleza","Viajes","Comida","Moda","Fitness","Tecnología","Música","Comedia","Gaming","Estilo de vida"],
+  niches_sr:"Para creadoras de belleza, viajes, comida, moda, fitness, tecnología, música, comedia, gaming y estilo de vida.",
   e_lic:"Las reglas", e_pk:"El costo", e_chk:"Sin sorpresas", e_idea:"Tu negocio", e_prog:"Crece", e_how:"Con nosotros",
   a_hero:"Una mujer sonriente prepara su teléfono en un trípode para grabar al aire libre", a_lic:"Una mujer prepara su teléfono y su aro de luz para grabar",
   a_dunes:"Una mujer con los brazos en alto sobre una duna", a_night:"Una mujer sonriente en la ciudad de noche",
@@ -229,6 +237,8 @@ function apply(l) {
     li.appendChild(el('span', '', k));
     return li;
   });
+  // two copies side by side, so the ribbon loops without a seam
+  fill('#marq', [...t.niches, ...t.niches], k => el('span', '', k));
   calc();
   watch();
 }
@@ -303,7 +313,9 @@ if (/^G-[A-Z0-9]+$/.test(GA_ID)) {
   document.head.appendChild(tag);
 
   // what matters: who taps "Message", what people pick in the estimator, which language they read
-  $('.cta .btn').addEventListener('click', () => gtag('event', 'generate_lead', {method: 'instagram_dm'}));
+  for (const a of document.querySelectorAll('a[data-lead]')) {
+    a.addEventListener('click', () => gtag('event', 'generate_lead', {method: 'instagram_dm', placement: a.dataset.lead}));
+  }
   let picked = 0;
   for (const input of document.querySelectorAll('.seg input')) input.addEventListener('change', () => {
     clearTimeout(picked);

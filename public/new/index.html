@@ -33,26 +33,34 @@
       <div class="lang" role="group" aria-label="Language"><button type="button" id="b-en" aria-pressed="true">EN</button><button type="button" id="b-es" aria-pressed="false">ES</button></div>
     </div>
     <div class="hgrid">
-      <div>
+      <div class="htxt">
         <p class="kicker" data-i="e_hero">Independent guide · 2026</p>
-        <h1><span data-i="title_a">Work as a creator</span> <em data-i="title_b">in the UAE</em></h1>
+        <h1><span data-i="title_a">Work as a creator</span> <span class="hl"><em data-i="title_b">in the UAE</em><svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13C39 7 71 5 104 9S170 17 204 12S265 4 297 8"/></svg></span></h1>
         <p class="lead" data-i="lead">The licenses, the real costs and the steps for 2026. Free and independent.</p>
-        <ul class="facts">
-          <li><b data-i="f1n">2</b><span data-i="f1t">licenses you need</span></li>
-          <li><b data-i="f2n">4</b><span data-i="f2t">simple steps with us</span></li>
-          <li><b data-i="f3n">$0</b><span data-i="f3t">our fee to you</span></li>
-        </ul>
+        <div class="hcta">
+          <a class="btn pop" href="https://ig.me/m/licensed.creator" data-lead="hero"><span data-i="hero_b">See if you qualify</span></a>
+          <a class="more" href="#est"><span data-i="hero_m">Estimate your cost</span></a>
+        </div>
       </div>
-      <div class="harch">
-        <figure><img src="/img/hero.webp" width="800" height="1000" alt="A smiling woman setting up her phone on a tripod to film outdoors" data-ia="a_hero" fetchpriority="high"></figure>
-        <span class="cap" data-i="cap">Your content, licensed.</span>
+      <div class="collage">
+        <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
+        <figure class="ph main"><img src="/img/hero.webp" width="800" height="1000" alt="A smiling woman setting up her phone on a tripod to film outdoors" data-ia="a_hero" fetchpriority="high"></figure>
+        <figure class="ph sub"><img src="/img/marina-sq.webp" width="560" height="560" alt="Dubai Marina towers at sunset" data-ia="a_marina"></figure>
+        <span class="stk rec" aria-hidden="true"><i></i>REC</span>
+        <span class="stk pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg><span data-i="stk_loc">UAE</span></span>
+        <span class="stk tag" data-i="cap">Your content, licensed.</span>
       </div>
+      <ul class="facts">
+        <li><b data-i="f1n">2</b><span data-i="f1t">licenses you need</span></li>
+        <li><b data-i="f2n">4</b><span data-i="f2t">simple steps with us</span></li>
+        <li><b data-i="f3n">$0</b><span data-i="f3t">our fee to you</span></li>
+      </ul>
     </div>
   </div>
 </header>
 <main>
   <section class="band pt0">
-    <div class="wrap est">
+    <div class="wrap est" id="est">
       <div class="card calc">
         <div class="ctl">
           <h2 data-i="est_h">Estimate your start</h2>
@@ -81,10 +89,12 @@
         </div>
       </div>
     </div>
+    <div class="marq" aria-hidden="true"><div class="track" id="marq"></div></div>
+    <p class="sr" data-i="niches_sr">For creators in beauty, travel, food, fashion, fitness, tech, music, comedy, gaming and lifestyle.</p>
   </section>
 
   <section class="band"><div class="wrap split">
-    <figure class="pic wide"><img src="/img/licenses.webp" width="960" height="720" alt="A woman setting up her phone and ring light to film" data-ia="a_lic" loading="lazy" decoding="async"></figure>
+    <figure class="pic wide"><img src="/img/licenses.webp" width="960" height="720" alt="A woman setting up her phone and ring light to film" data-ia="a_lic" loading="lazy" decoding="async"><span class="stk s-lic" data-i="stk_lic">Licensed</span></figure>
     <div class="sec">
       <div class="sh"><span class="no">01</span><span class="eyebrow" data-i="e_lic">The rules</span></div>
       <h2 data-i="lic_h">You need two licenses</h2>
@@ -110,8 +120,8 @@
     <div class="g" id="chks"></div>
   </div></section>
 
-  <section class="band pt0"><div class="wrap split flip">
-    <figure class="pic tall"><img src="/img/night.webp" width="640" height="800" alt="A smiling woman in the city at night" data-ia="a_night" class="pos-night" loading="lazy" decoding="async"></figure>
+  <section class="band tint peach"><div class="wrap split flip">
+    <figure class="pic tall"><img src="/img/night.webp" width="640" height="800" alt="A smiling woman in the city at night" data-ia="a_night" class="pos-night" loading="lazy" decoding="async"><span class="stk s-night" data-i="stk_night">Your brand, your rules</span></figure>
     <div class="sec">
       <div class="sh"><span class="no">04</span><span class="eyebrow" data-i="e_idea">Your business</span></div>
       <h2 data-i="idea_h">What creators build there</h2>
@@ -120,8 +130,8 @@
     </div>
   </div></section>
 
-  <section class="band pt0"><div class="wrap split">
-    <figure class="pic tall"><img src="/img/dunes.webp" width="640" height="800" alt="A woman with her arms raised on a sand dune" data-ia="a_dunes" loading="lazy" decoding="async"></figure>
+  <section class="band"><div class="wrap split">
+    <figure class="pic tall"><img src="/img/dunes.webp" width="640" height="800" alt="A woman with her arms raised on a sand dune" data-ia="a_dunes" loading="lazy" decoding="async"><span class="stk s-dunes" data-i="stk_dunes">Freedom to create</span></figure>
     <div class="sec">
       <div class="sh"><span class="no">05</span><span class="eyebrow" data-i="e_prog">Grow</span></div>
       <h2 data-i="prog_h">Programs that help you grow</h2>
@@ -129,7 +139,7 @@
     </div>
   </div></section>
 
-  <section class="band pt0"><div class="wrap sec">
+  <section class="band tint sage"><div class="wrap sec">
     <div class="sh"><span class="no">06</span><span class="eyebrow" data-i="e_how">With us</span></div>
     <h2 data-i="how_h">How it works with us</h2>
     <div class="how">
@@ -140,7 +150,7 @@
 
   <section class="band cta"><div class="wrap box">
     <div><h2 data-i="cta_h">See if you qualify</h2><p data-i="cta_p"></p></div>
-    <div><a class="btn" href="https://ig.me/m/licensed.creator"><span data-i="cta_b">Message @licensed.creator</span></a><p class="handle">Instagram: @licensed.creator</p></div>
+    <div><a class="btn pop" href="https://ig.me/m/licensed.creator" data-lead="cta"><span data-i="cta_b">Message @licensed.creator</span></a><p class="handle">Instagram: @licensed.creator</p></div>
   </div></section>
 </main>
 <footer class="band"><div class="wrap">
