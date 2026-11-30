@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UAE Creator Guide · Licensed Creator</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="The licenses, the real costs and the steps for 2026. Free and independent. In English and Spanish.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3eee4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121412">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Licensed Creator">
+<meta property="og:title" content="Work as a creator in the UAE">
+<meta property="og:description" content="The licenses, the real costs and the steps for 2026. Free and independent.">
+<meta property="og:url" content="https://licensed-creator.web.app/">
+<meta property="og:image" content="https://licensed-creator.web.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/v3/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <span class="brand"><svg viewBox="0 0 180 180" aria-hidden="true"><rect class="lt" width="180" height="180" rx="14"/><rect class="ld" x="50" y="34" width="76" height="106" rx="4"/><path class="ll" d="M64 68H112M64 90H112M64 112H92" fill="none" stroke-width="7" stroke-linecap="round"/><circle class="lc" cx="134" cy="134" r="32" stroke-width="6"/><path d="M121 135l9 9 17-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Licensed <em>Creator</em></span></span>
+      <div class="lang" role="group" aria-label="Language"><button type="button" id="b-en" aria-pressed="true">EN</button><button type="button" id="b-es" aria-pressed="false">ES</button></div>
+    </div>
+    <div class="hgrid">
+      <div class="htxt">
+        <p class="kicker" data-i="e_hero">Independent guide · 2026</p>
+        <h1><span data-i="title_a">Work as a creator</span> <em data-i="title_b">in the UAE</em></h1>
+        <p class="lead" data-i="lead">The licenses, the real costs and the steps for 2026. Free and independent.</p>
+        <div class="hcta">
+          <a class="btn" href="https://ig.me/m/licensed.creator" data-lead="hero"><span data-i="hero_b">See if you qualify</span></a>
+          <a class="more" href="#est"><span data-i="hero_m">Estimate your cost</span></a>
+        </div>
+      </div>
+      <div class="mosaic">
+        <figure class="a"><img src="/img/hero.webp" width="800" height="1000" alt="A smiling woman setting up her phone on a tripod to film outdoors" data-ia="a_hero" fetchpriority="high"></figure>
+        <figure class="b"><img src="/img/marina-sq.webp" width="560" height="560" alt="Dubai Marina towers at sunset" data-ia="a_marina"></figure>
+        <span class="cap" data-i="cap">Your content, licensed.</span>
+      </div>
+      <ul class="facts">
+        <li><b data-i="f1n">2</b><span data-i="f1t">licenses you need</span></li>
+        <li><b data-i="f2n">4</b><span data-i="f2t">simple steps with us</span></li>
+        <li><b data-i="f3n">$0</b><span data-i="f3t">our fee to you</span></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="night" id="est">
+    <div class="wrap est">
+      <div class="ctl">
+        <h2 data-i="est_h">Estimate your start</h2>
+        <fieldset><legend data-i="q_from">Where are you now?</legend><div class="seg">
+          <label><input type="radio" name="from" id="from-la" value="la" checked><span data-i="r_la">Latin America</span></label>
+          <label><input type="radio" name="from" id="from-ea" value="ea"><span data-i="r_ea">East Africa</span></label>
+          <label><input type="radio" name="from" id="from-wa" value="wa"><span data-i="r_wa">West Asia</span></label>
+          <label><input type="radio" name="from" id="from-uae" value="uae"><span data-i="r_uae">Already in the UAE</span></label>
+        </div></fieldset>
+        <fieldset><legend data-i="q_need">What do you need?</legend><div class="seg">
+          <label><input type="radio" name="need" id="need-co" value="co"><span data-i="p_co">Company only</span></label>
+          <label><input type="radio" name="need" id="need-visa" value="visa" checked><span data-i="p_visa">Company + residence visa</span></label>
+          <label><input type="radio" name="need" id="need-team" value="team"><span data-i="p_team">Team (2 visas)</span></label>
+        </div></fieldset>
+        <fieldset id="f-home"><legend data-i="q_home">Housing</legend><div class="seg">
+          <label><input type="radio" name="home" id="home-shared" value="shared" checked><span data-i="h_shared">Shared room</span></label>
+          <label><input type="radio" name="home" id="home-studio" value="studio"><span data-i="h_studio">Studio</span></label>
+        </div></fieldset>
+      </div>
+      <div class="res" aria-live="polite">
+        <span class="lbl" data-i="res_h">Starting at about</span>
+        <div class="total" id="total" aria-hidden="true"></div><span class="sr" id="total-sr"></span>
+        <div class="aed" id="aed"></div>
+        <div class="rows" id="rows"></div>
+        <p class="note" id="note"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div class="track" id="marq"></div></div>
+  <p class="sr" data-i="niches_sr">For creators in beauty, travel, food, fashion, fitness, tech, music, comedy, gaming and lifestyle.</p>
+
+  <section class="band">
+    <div class="wrap split">
+      <figure class="pic wide"><img src="/img/licenses.webp" width="960" height="720" alt="A woman setting up her phone and ring light to film" data-ia="a_lic" loading="lazy" decoding="async"></figure>
+      <div class="sec">
+        <div class="sh"><span class="no">01</span><span class="eyebrow" data-i="e_lic">The rules</span></div>
+        <h2 data-i="lic_h">You need two licenses</h2>
+        <p class="intro" data-i="lic_p"></p>
+        <div class="g">
+          <div class="card pad lic"><span class="num">1</span><div><h3 data-i="l1_t"></h3><p data-i="l1_d"></p></div></div>
+          <div class="card pad lic"><span class="num">2</span><div><h3 data-i="l2_t"></h3><p data-i="l2_d"></p></div></div>
+        </div>
+        <div class="fine"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i="fine"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap sec">
+      <div class="sh"><span class="no">02</span><span class="eyebrow" data-i="e_pk">The cost</span></div>
+      <h2 data-i="pk_h">Pick the package that fits you</h2>
+      <div class="g pks" id="pks"></div>
+      <p class="small" data-i="pk_note"></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap sec">
+      <div class="sh"><span class="no">03</span><span class="eyebrow" data-i="e_chk">No surprises</span></div>
+      <h2 data-i="chk_h">Check before you pay</h2>
+      <div class="g chks" id="chks"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split flip">
+      <figure class="pic tall"><img src="/img/night.webp" width="640" height="800" alt="A smiling woman in the city at night" data-ia="a_night" class="pos-night" loading="lazy" decoding="async"></figure>
+      <div class="sec">
+        <div class="sh"><span class="no">04</span><span class="eyebrow" data-i="e_idea">Your business</span></div>
+        <h2 data-i="idea_h">What creators build there</h2>
+        <p class="intro" data-i="idea_p"></p>
+        <div class="g ideas" id="ideas"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <figure class="pic tall"><img src="/img/dunes.webp" width="640" height="800" alt="A woman with her arms raised on a sand dune" data-ia="a_dunes" loading="lazy" decoding="async"></figure>
+      <div class="sec">
+        <div class="sh"><span class="no">05</span><span class="eyebrow" data-i="e_prog">Grow</span></div>
+        <h2 data-i="prog_h">Programs that help you grow</h2>
+        <div class="g g1" id="progs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sh"><span class="no">06</span><span class="eyebrow" data-i="e_how">With us</span></div>
+      <h2 data-i="how_h">How it works with us</h2>
+      <div class="how">
+        <ol class="steps" id="steps"></ol>
+        <div class="trust"><h3 data-i="trust_h">Our promise</h3><ul id="trust"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap box">
+      <div><h2 data-i="cta_h">See if you qualify</h2><p data-i="cta_p"></p></div>
+      <div><a class="btn" href="https://ig.me/m/licensed.creator" data-lead="cta"><span data-i="cta_b">Message @licensed.creator</span></a><p class="handle">Instagram: @licensed.creator</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p data-i="upd"></p>
+  <p data-i="stats"></p>
+  <p class="src-h" data-i="src_h">Sources include</p>
+  <ul id="src"></ul>
+</div></footer>
+
+<script src="/v3/app.js"></script>
+</body>
+</html>
